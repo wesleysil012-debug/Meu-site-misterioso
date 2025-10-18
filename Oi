@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alguns amores esperam —</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fffafc; /* very soft pink */
+      --muted:#6b6b75;
+      --accent:#f6d3e6; /* pale pink */
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 700px at 10% 10%, #fff 0%, #fff9fb 15%, #fffafc 40%, #fffafc 100%), var(--bg);
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:center; justify-content:center; padding:48px;
+    }
+    .card{
+      width:100%; max-width:780px; background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));
+      border-radius:24px; padding:56px 48px; box-shadow: 0 10px 30px rgba(23,12,40,0.06);
+      position:relative; overflow:hidden;
+    }
+    .clouds{position:absolute; inset:0; pointer-events:none; opacity:0.35}
+    .cloud{position:absolute; width:260px; height:120px; background:linear-gradient(180deg,#fff,#fff0); border-radius:60px; filter:blur(12px)}
+    .cloud.c1{left:-40px; top:-20px}
+    .cloud.c2{right:-60px; top:10px; width:320px; height:140px}
+    .cloud.c3{left:10%; bottom:-30px; width:220px; height:100px}
+
+    h1{font-family:'Playfair Display',serif; font-weight:600; text-align:center; margin:0 0 24px; color:#4b4b57}
+    .poem{font-size:20px; line-height:1.6; text-align:left; max-width:680px; margin:0 auto; color:var(--muted)}
+    .poem p{opacity:0; transform:translateY(8px); transition:all .8s cubic-bezier(.2,.9,.3,1); margin:22px 0}
+    .poem p.visible{opacity:1; transform:translateY(0)}
+    .final{font-style:italic; text-align:center; margin-top:28px; color:#4a4a57}
+
+    /* floating icons */
+    .icons{position:absolute; inset:0; pointer-events:none}
+    .icon{position:absolute; width:42px; height:42px; display:flex; align-items:center; justify-content:center; opacity:0.95}
+    .icon svg{width:28px; height:28px}
+    .icon.su{left:18px; top:36px; transform:translateY(-6px)}
+    .icon.sc{right:18px; top:58px}
+    .icon.lg{right:36px; bottom:54px}
+
+    /* subtle bobbing animation */
+    @keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    .icon{animation:floaty 6s ease-in-out infinite}
+
+    /* play overlay */
+    .player{
+      position:fixed; left:24px; bottom:24px; background:var(--glass); padding:10px 14px; border-radius:999px; display:flex; gap:12px; align-items:center; box-shadow:0 6px 18px rgba(23,12,40,0.08)
+    }
+    .btn{background:transparent;border:0;padding:8px 12px;border-radius:8px; cursor:pointer; font-weight:600}
+    .btn.play{background:linear-gradient(90deg,#ffeef8,#fff1fb);}
+    .credits{position:absolute; left:24px; bottom:18px; font-size:12px; color:#9b9b9f}
+
+    /* responsive */
+    @media (max-width:520px){
+      .card{padding:32px 20px}
+      .poem{font-size:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="clouds" aria-hidden="true">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+    </div>
+
+    <h1>alguns amores esperam</h1>
+
+    <div class="poem" id="poem">
+      <p>Há dias em que o silêncio fala mais do que eu conseguiria dizer.</p>
+      <p>E mesmo sem te ver, eu ainda te sinto — como uma música que insiste em tocar, mesmo depois do fim.</p>
+      <p>Às vezes, penso que o tempo tenta me ensinar a esquecer… mas o coração não sabe seguir o roteiro.</p>
+      <p>Guardei teus gestos nas pequenas coisas — nas estrelas que piscam tarde demais, nas músicas que não consigo pular.</p>
+      <p>Eu ainda acredito que o destino é paciente.</p>
+      <p>Que talvez, em algum lugar, você também lembre de mim.</p>
+      <p class="final"><em>Alguns amores não acabam — eles só esperam o momento certo pra voltar.</em></p>
+    </div>
+
+    <!-- floating icons: Steven Universe star, microphone (Sabrina), lightning (Gaga) -->
+    <div class="icons" aria-hidden="true">
+      <div class="icon su" title="Steven Universe">
+        <!-- simple star inspired by SU -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5l2.6 5.26L20.8 9l-4.4 3.9L17.4 19 12 16.1 6.6 19l1-6.1L3.2 9l6.2-1.24L12 2.5z" fill="#F6BCD9"/></svg>
+      </div>
+      <div class="icon sc" title="Sabrina Carpenter">
+        <!-- mic icon -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3c1.66 0 3 1.34 3 3v6c0 1.66-1.34 3-3 3s-3-1.34-3-3V6c0-1.66 1.34-3 3-3z" fill="#F2D8B8"/><path d="M19 11v1c0 3.31-2.69 6-6 6s-6-2.69-6-6v-1h2v1c0 2.21 1.79 4 4 4s4-1.79 4-4v-1h2z" fill="#F2D8B8"/></svg>
+      </div>
+      <div class="icon lg" title="Lady Gaga">
+        <!-- lightning -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 2L3 14h7l-1 8L21 10h-7l-1-8z" fill="#e6eef7"/></svg>
+      </div>
+    </div>
+
+    <div class="credits">anônimo — um pedacinho do coração</div>
+  </div>
+
+  <!-- audio + player (you must provide the audio file or a streaming embed) -->
+  <!-- IMPORTANT: browsers often block autoplay with sound. The little player below lets the visitor start the music. -->
+  <div class="player" id="player">
+    <button class="btn play" id="playBtn">▶️ Tocar música</button>
+    <button class="btn" id="muteBtn">🔈 Silenciar</button>
+    <small style="font-size:13px;color:#7a7a84">Áudio: Sabrina Carpenter (substitua o arquivo)</small>
+  </div>
+
+  <!-- Replace `audio/sample.mp3` with your audio file path, or change to a streaming embed. -->
+  <audio id="bgAudio" src="audio/sample.mp3" preload="metadata"></audio>
+
+  <script>
+    // reveal poem line-by-line
+    (function(){
+      const lines = Array.from(document.querySelectorAll('#poem p'));
+      let i=0;
+      function revealNext(){
+        if(i<lines.length){ lines[i].classList.add('visible'); i++; setTimeout(revealNext, 900); }
+      }
+      // start reveal after short delay
+      setTimeout(revealNext, 800);
+    })();
+
+    // audio controls
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+
+    // play/pause handling
+    playBtn.addEventListener('click', async ()=>{
+      try{
+        if(audio.paused){
+          await audio.play();
+          playBtn.textContent = '⏸️ Pausar';
+        } else { audio.pause(); playBtn.textContent='▶️ Tocar música'; }
+      }catch(e){
+        // fallback if autoplay policy blocks (rare when user clicks)
+        console.warn('playback failed', e);
+      }
+    });
+
+    muteBtn.addEventListener('click', ()=>{
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted? '🔇 Mudo' : '🔈 Silenciar';
+    });
+
+    // small accessibility: keyboard space toggles play/pause
+    document.addEventListener('keydown', (e)=>{
+      if(e.code === 'Space'){
+        e.preventDefault(); playBtn.click();
+      }
+    });
+
+    // gentle entrance animation for the whole card
+    requestAnimationFrame(()=>{
+      document.querySelector('.card').style.transform = 'translateY(0)';
+    });
+  </script>
+
+  <!--
+    Como usar:
+    1) Substitua `audio/sample.mp3` pelo caminho do arquivo de áudio da Sabrina Carpenter que você quer usar.
+       - Se preferir usar um player do Spotify/YouTube, remova o elemento <audio> e cole o embed no lugar (ex.: <iframe> embed).
+    2) Salve este arquivo como `index.html` e abra no navegador. Clique em "Tocar música" para iniciar.
+    3) Se quiser que eu gere uma versão hospedada (GitHub Pages) ou exporte um .zip com o arquivo de áudio incl., posso ajudar.
+
+    Observação: para preservar direitos autorais, inclua apenas músicas que você tem o direito de usar aqui — ou use um link/embed autorizado.
+  -->
+</body>
+</html>
